@@ -1,3 +1,5 @@
+import itertools
+
 from settings import FIRST_HAND_POS_X, HAND_UPPER_PLAYER_POS_Y, CARD_WIDTH
 
 class BOT:
@@ -31,6 +33,8 @@ class BOT:
         final_two_moves = []
         used_card_indices = set()
         cards_list = list(pc_cards)
+
+        delta_ten_in_pc_hand = self.find_delta_ten_pc(pc_cards)
 
         current_pile_values = [p.sprites()[-1].value for p in pile_sets]
 
@@ -84,11 +88,34 @@ class BOT:
             else:
                 break
 
-        print(f"Found moves for PC: {len(final_two_moves)}")
-        for m in final_two_moves:
-            print(f"-> Card Index {m['card_idx']} on pile {m['pile_idx']} (distance: {m['abs_dist']}) \ncard value: {m['card_obj'].value}")
+        if delta_ten_in_pc_hand:
+            for delta_ten in delta_ten_in_pc_hand:
+                print(delta_ten)
+                if delta_ten in final_two_moves:
+                    final_two_moves = delta_ten
+                    print('\n\n\nused delta 10!!!\n\n\n')
+
+        # print(f"Found moves for PC: {len(final_two_moves)}")
+        # for m in final_two_moves:
+        #     print(m)
+        #     print(f"-> Card Index {m['card_idx']} on pile {m['pile_idx']} (distance: {m['abs_dist']}) \ncard value: {m['card_obj'].value}")
 
         return final_two_moves
+
+    def find_delta_ten_pc(self, pc_cards):
+        delta_ten_pc = []
+        cards_list = list(pc_cards)
+        print([card.value for card in pc_cards])
+
+        for i, card_1 in enumerate(cards_list):
+            for j, card_2 in enumerate(cards_list):
+                if i == j:
+                    continue
+                delta = card_1.value - card_2.value
+                if abs(delta) == 10:
+                    delta_ten_pc.append((card_1, card_2))
+
+        return delta_ten_pc if delta_ten_pc else False
 
     def execute_move(self, card_to_play, target_pile_card, target_group):
         self.game.selected_card = card_to_play
