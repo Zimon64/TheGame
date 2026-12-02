@@ -51,6 +51,10 @@ class Game:
         self.player_2_hand_cards = pygame.sprite.Group()
         self.player_2_hand_cards_back = pygame.sprite.Group()
 
+        self.player_2_cards_in_hand = []
+        self.player_2_back_cards_in_hand = []
+        self.empty_hand_slot = []
+
         self.menu_manager.get_buttons()
         self.new_game_mode()
 
@@ -98,7 +102,16 @@ class Game:
         self.deck_cards.empty()
         self.piles.empty_all()
 
+        self.player_2_hand_cards.empty()
+        self.player_2_hand_cards_back.empty()
+        self.player_2_cards_in_hand.clear()
+        self.player_2_back_cards_in_hand.clear()
+        self.empty_hand_slot.clear()
+
         self.deck.reset()
+
+        self.gpu.opt_moves_calc = False
+        self.gpu.planed_moves.clear()
 
         self.card_setup.load_starting_cards()
         self.card_setup.load_starting_hand()

@@ -323,6 +323,7 @@ class MenuManager:
 
     def start_with_pc(self):
         self.game.reset_game()
+
         self.game.selected_mode = 'with_pc'
         self.game.new_game = False
         self.game.sub_menu = False
@@ -330,6 +331,8 @@ class MenuManager:
         self.game.with_pc = True
         self.start_timer()
         self.game.current_turn = 'player1'
+
+        # self.game.load_other_game_players()
 
     def start_timer(self):
         self.starting_time = time()
