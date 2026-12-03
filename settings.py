@@ -28,6 +28,7 @@ remaining_cards = sorted(list(range(2, 100)))
 # fonts
 pygame.font.init()
 FONT =  pygame.font.SysFont('Cambria', 40)
+HIGHSCORE_FONT = pygame.font.SysFont('Cambria', 20)
 
 # bot
 BOT_TIMER = 600

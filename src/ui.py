@@ -4,7 +4,7 @@ from time import time
 
 from settings import (
     WIDTH, HEIGHT, GREEN, RED, WHITE, GRAY, BRIGHT_GREEN,
-    FONT,
+    FONT, HIGHSCORE_FONT,
     SCORING_TABLE_X, MAX_CARDS_IN_HAND, MAX_CARDS_IN_HAND_FOR_REFILL_EASY
 )
 
@@ -230,6 +230,13 @@ class MenuManager:
             self.buttons,
             825, 525, 150, 50,
             '1 pile', static_color=True
+        )
+        Button(
+            self.buttons,
+            0, HEIGHT - 50, 200, 50,
+            #f'1st: {self.game.score_manager.get_best_score()}',
+            buttonText=lambda: f'PLAYER: {self.game.player_name}',
+            static_color=True, font=HIGHSCORE_FONT
         )
 
         # main menu
@@ -501,7 +508,7 @@ class InputHandler:
         return card_clicked
 
 class Button:
-    def __init__(self, button_list, x, y, width, height, buttonText='button pressed', onlickFunction=None, onePress=False, static_color=False):
+    def __init__(self, button_list, x, y, width, height, buttonText='button pressed', onlickFunction=None, onePress=False, static_color=False, font=FONT):
         self.x = float(x)
         self.y = float(y)
         self.width = float(width)
@@ -511,6 +518,7 @@ class Button:
         self.onePress = onePress
         self.visible = True
         self.static_color = static_color
+        self.font = font
 
         self.fillColors = {
             'normal': GREEN,
@@ -539,7 +547,7 @@ class Button:
                 self.buttonSurface.fill(self.fillColors['hover'])
 
         current_text = self.buttonText() if callable(self.buttonText) else self.buttonText
-        text_surf = FONT.render(str(current_text), True, (20, 20, 20))
+        text_surf = self.font.render(str(current_text), True, (20, 20, 20))
 
         self.buttonSurface.blit(text_surf, [
             self.buttonRect.width/2 - text_surf.get_rect().width/2,
